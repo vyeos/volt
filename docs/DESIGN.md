@@ -68,9 +68,9 @@ accent. Drawing code calls `theme::*` and never names a color itself.
 
 | Function | What it is | Use |
 | --- | --- | --- |
-| `window` | the background | title bar, sidebar, the tray's panel |
-| `stage` | background toward black, solid | behind the page |
-| `elevated` | a step above the background, solid | cards, islands, messages, dialogs, tooltips |
+| `window` | the background | the tray's panel; with one bar, behind the page |
+| `stage` | background toward black, solid | behind the page with islands; the sidebar with one bar |
+| `elevated` | a step above the background, solid | cards, islands, the sidebar with islands, messages, dialogs, tooltips |
 | `scrim` | black at 50% | behind a dialog |
 | `border`, `border_strong` | foreground at 8%, 14% | dividers and controls; things that float |
 | `fill`, `hover`, `active` | foreground at 6%, 9%, 14% | at rest; under the pointer; selected, open or pressed |
@@ -129,8 +129,8 @@ behind it and plain text.
 - Color comes from the element, never from the SVG.
 - The window's buttons are drawn like the rest: 31 px boxes with the same
   hover, in the title bar's row. Close turns `danger`, with `on_danger` on it.
-- **The app icon** (`assets/brand/logo.svg`) is a green bolt, folded across the
-  middle, striking a white line, on a near-black tile lit from above.
+- **The app icon** (`assets/brand/logo.svg`) is a green bolt, light at the
+  top and deep at the tip, striking a white line, on a near-black tile lit from above.
   `logo-small.svg` is a simpler drawing for 16–32 px. `build.rs` renders both.
 
 ## Motion
@@ -145,16 +145,17 @@ drawing something new, and change them in every app or in none.
 ## Volt's window
 
 ```text
-( side )                                          ( read keys settings )  _ [] x
- GPU        45°C |  Laptop
- Graphics        |  Power, GPU mode, battery, fans and the screen
- Laptop   Silent |
- Drivers         |  Power
- Background      |  +----------------------------------------------------+
- Tray            |  | Power profile            ( Silent Balanced Turbo ) |
-                 |  | GPU mode                ( Eco Standard Ultimate )  |
-                 |  +----------------------------------------------------+
-                 |      ( 46°C | 2200 · 2400 · 3700 rpm )  ( Silent | 80% )
+ +------------------+                   ( read keys settings )  _ [] x
+ | [side]           |
+ | GPU         45°C |  Laptop
+ | Graphics         |  Power, GPU mode, battery, fans and the screen
+ | Laptop    Silent |
+ | Drivers          |  Power
+ | Background       |  +------------------------------------------------+
+ | Tray             |  | Power profile        ( Silent Balanced Turbo ) |
+ |                  |  | GPU mode            ( Eco Standard Ultimate )  |
+ | (V) Volt 0.1.0   |  +------------------------------------------------+
+ +------------------+     ( 46°C | 2200 · 2400 · 3700 rpm )  ( Silent | 80% )
 ```
 
 Volt is a console, not a viewer: its content is settings and readings. The
@@ -170,18 +171,28 @@ rules it adds to the shared ones:
 5. **Show only what is there.** A control the laptop doesn't have is left out, or
    dimmed with the reason in its tooltip; a reading it doesn't give is left out.
 
-**Title bar.** At the left, the sidebar's toggle, in the accent while it is
-open, and the page's name while it isn't. At the right, the update button when
-there is an update, then Read again (`F5`), Shortcuts and Settings. A settings
-app has no use for full screen, so `F` and `F11` maximize.
+**The sidebar** is the one in Hull's Settings: a column of the window's whole
+height, 196 px wide, rows 36 px tall with 9 px corners, and Volt's mark and
+version at the foot. It follows the theme like the other controls:
 
-**The sidebar** has the window's color, with a hairline toward the page, and is
-204 px wide. Its rows are 34 px tall with 9 px corners; the current page has
-`active` behind it, a SemiBold name and its icon in the accent. At the right of
-a name, in small mono, a word of state: the GPU's temperature, the power
-profile, "New" in the accent when a newer driver is out.
+- islands: a panel floating 8 px inside the window, `elevated` on the `stage`,
+  with a border and 14 px corners;
+- one bar: flush with the window's edges, in `stage`, with the page a step above
+  it in the window's own color. The step is the edge; there is no line.
 
-**Pages** sit on `stage`, in a column of at most 820 px with 28 px either side
+The current page has `active` behind it, a SemiBold name and its icon in the
+accent. At the right of a name, in small mono, a word of state: the GPU's
+temperature, the power profile, "New" in the accent when a newer driver is out.
+At the top is the button that hides it, not lit, since the open sidebar shows its
+own state.
+
+**Title bar.** It has the page's color. Beside an open sidebar it is only as wide
+as the page; with the sidebar hidden it has the whole width, with the sidebar's
+button and the page's name at the left. At the right, the update button when there
+is an update, then Read again (`F5`), Shortcuts and Settings. A settings app has no
+use for full screen, so `F` and `F11` maximize.
+
+**Pages** are a column of at most 820 px with 28 px either side
 and 22 px between sections.
 
 | Part (`src/ui/page.rs`) | |
@@ -207,17 +218,18 @@ and the accent at 12% under it. Points go up and down; the temperatures are the
 firmware's. Each has its temperature and speed under it in mono. A curve belongs
 to one power profile, and the heading names it.
 
-**The readings** along the bottom are two groups in `kit`'s `dock`: temperatures
-and fans, then the power profile and the battery. Islands over the page, which
-runs under them and ends clear of them, or one bar. They show state and are not
-buttons. Temperatures are plain text: the accent never means "hot".
+**The readings** along the bottom are groups in `kit`'s `dock`. As islands over the
+page, which runs under them and ends clear of them: temperatures and fans, then
+the power profile and the battery. On one bar, under the page: the power profile
+first, then temperatures and fans, and the battery at the far end. Settings can
+hide them, and the page takes the room. They show state and are not buttons. Temperatures are plain text: the accent never means "hot".
 
 **Dialogs** have a title that asks, a sentence on what will happen, Cancel (Esc)
 and the primary. Nothing is bound to Enter, and the page's own keys wait while a
 dialog is open.
 
-**Settings** has a Volt page (`src/ui/prefs.rs`): applying your settings at
-sign-in, and deleting driver downloads.
+**Settings** has a Volt page (`src/ui/prefs.rs`): the readings along the bottom,
+applying your settings at sign-in, and deleting driver downloads.
 
 **Messages** show at the top middle of the page. A failure says what failed and,
 where there is something to do about it, what.

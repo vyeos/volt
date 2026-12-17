@@ -27,6 +27,7 @@ Windows only, x64.
 
 CPU and GPU temperature, fan speeds, the power profile and the battery stay
 along the bottom of every page, read every two seconds from the firmware.
+Settings > Volt hides them.
 
 **The look** (Settings, `Ctrl ,`): dark or light, the accent, the fonts, the
 corners, and the readings as floating islands or one bar, for Still, Reel, Leaf and
