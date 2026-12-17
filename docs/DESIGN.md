@@ -154,7 +154,7 @@ drawing something new, and change them in every app or in none.
  | Background       |  +------------------------------------------------+
  | Tray             |  | Power profile        ( Silent Balanced Turbo ) |
  |                  |  | GPU mode            ( Eco Standard Ultimate )  |
- | (V) Volt 0.1.0   |  +------------------------------------------------+
+ | (V) Volt 0.2.0   |  +------------------------------------------------+
  +------------------+     ( 46°C | 2200 · 2400 · 3700 rpm )  ( Silent | 80% )
 ```
 

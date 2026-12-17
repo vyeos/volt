@@ -1,6 +1,6 @@
 [package]
 name = "volt"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 description = "Volt: one small app for an NVIDIA GPU and an ASUS laptop"
 license = "MIT"
