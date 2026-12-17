@@ -4,19 +4,20 @@
 
 use gpui::{prelude::*, *};
 
-use crate::family::kit::{self, Kind, heading, icon, icon_button, mono, segment, segments};
+use crate::family::kit::{Kind, heading, icon, icon_button, mono, segment, segments};
 use crate::theme::{self, fs, r};
 
 /// The page's column is at most this wide.
 const MAX_W: f32 = 820.;
 
-pub fn frame(body: impl IntoElement) -> impl IntoElement {
+/// `room`: what the readings cover at the bottom.
+pub fn frame(body: impl IntoElement, room: f32) -> impl IntoElement {
     div()
         .w_full()
         .px(px(28.))
         .pt(px(20.))
         // The last row clears the readings floating over the page.
-        .pb(px(24. + kit::dock_room()))
+        .pb(px(24. + room))
         .flex()
         .flex_col()
         .items_center()

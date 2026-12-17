@@ -1,13 +1,14 @@
 //! Everything that draws. Each file renders one region of the window:
 //!
 //! ```text
-//! ┌──────────────────────────── titlebar ─────────────────────────────┐
-//! │ sidebar │  the page: gpu, graphics, laptop (fan_chart), drivers,  │
-//! │ (pages) │  background, tray; the on-screen message                │
-//! │         │                                                         │
-//! │         │          dock: the readings, on islands                 │
-//! └─────────┴─────────────────────────────────────────────────────────┘
-//! one bar (the theme's choice): the dock takes a row below both
+//! ┌─────────┬──────────────────────── titlebar ────────────────────────┐
+//! │ sidebar │  the page: gpu, graphics, laptop (fan_chart), drivers,   │
+//! │ (pages) │  background, tray; the on-screen message                 │
+//! │         │                                                          │
+//! │         │          dock: the readings, on islands                  │
+//! └─────────┴──────────────────────────────────────────────────────────┘
+//! one bar (the theme's choice): the dock takes a row below the page
+//! the sidebar hidden: the title bar and the page have the whole width
 //! over it all: Settings, and the question before something hard to undo (dialog)
 //! ```
 //!
@@ -43,6 +44,7 @@ impl Render for Console {
 
         let searching = self.settings_open && self.settings.read(cx).typing();
         let islands = theme::islands();
+        let readings = !self.profile.read(cx).hide_readings;
 
         kit::window_root("console", window)
             // A question, or the font search in Settings, has the keys.
@@ -95,31 +97,41 @@ impl Render for Console {
                 .absolute()
                 .size_0(),
             )
-            .child(self.render_titlebar(window, cx))
             .child(
-                // The keys go here, not to the root: GPUI takes a press inside
-                // what has them as handled, and the title bar couldn't drag.
                 div()
                     .flex_1()
                     .min_h_0()
                     .flex()
-                    .track_focus(&self.focus_handle)
+                    // Islands float on the stage. With one bar the sidebar is the
+                    // stage, and the page stands a step above it.
+                    .when(islands, |d| d.bg(theme::stage()))
                     .when(self.sidebar_open, |d| d.child(self.render_sidebar(cx)))
                     .child(
                         div()
                             .flex_1()
                             .min_w_0()
-                            .relative()
                             .flex()
                             .flex_col()
-                            .bg(theme::stage())
-                            .child(self.render_page(cx))
-                            .when(islands, |d| d.child(self.render_dock()))
-                            .when(self.working > 0, |d| d.child(kit::loading_line()))
-                            .when_some(self.osd.clone(), |d, text| d.child(kit::osd(text, self.osd_gen))),
+                            .child(self.render_titlebar(window, cx))
+                            .child(
+                                // The keys go here, not to the root: GPUI takes a press
+                                // inside what has them as handled, and the title bar
+                                // couldn't drag.
+                                div()
+                                    .flex_1()
+                                    .min_h_0()
+                                    .relative()
+                                    .flex()
+                                    .flex_col()
+                                    .track_focus(&self.focus_handle)
+                                    .child(self.render_page(readings && islands, cx))
+                                    .when(readings && islands, |d| d.child(self.render_dock()))
+                                    .when(self.working > 0, |d| d.child(kit::loading_line()))
+                                    .when_some(self.osd.clone(), |d, text| d.child(kit::osd(text, self.osd_gen))),
+                            )
+                            .when(readings && !islands, |d| d.child(self.render_dock())),
                     ),
             )
-            .when(!islands, |d| d.child(self.render_dock()))
             .when(self.settings_open, |d| d.child(self.settings.clone()))
             .when_some(self.confirm.clone(), |d, c| d.child(self.render_confirm(c, cx)))
     }
@@ -134,7 +146,8 @@ impl Console {
         }
     }
 
-    fn render_page(&mut self, cx: &mut Context<Self>) -> impl IntoElement {
+    /// `floats`: the readings stand over the page's end.
+    fn render_page(&mut self, floats: bool, cx: &mut Context<Self>) -> impl IntoElement {
         let body = match self.page {
             Page::Gpu => self.render_gpu(cx),
             Page::Graphics => self.render_graphics(cx),
@@ -149,6 +162,6 @@ impl Console {
             .min_h_0()
             .overflow_y_scroll()
             .track_scroll(&self.page_scroll)
-            .child(page::frame(body))
+            .child(page::frame(body, if floats { kit::dock_room() } else { 0. }))
     }
 }

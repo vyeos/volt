@@ -32,6 +32,8 @@ pub struct Profile {
     pub apply_at_sign_in: bool,
     /// Delete the downloaded driver after it installs.
     pub delete_downloads: bool,
+    /// The window leaves out the readings along the bottom.
+    pub hide_readings: bool,
     /// The tray switches the GPU to Eco on battery and Standard when plugged in.
     pub gpu_auto: bool,
     /// The tray's controls you turned off, in its panel and its menu.
@@ -109,6 +111,7 @@ impl Profile {
                 "nv_power_limit" => self.nv_power_limit = value.parse().ok(),
                 "apply_at_sign_in" => self.apply_at_sign_in = value == "on",
                 "delete_downloads" => self.delete_downloads = value != "off",
+                "readings" => self.hide_readings = value == "off",
                 "gpu_auto" => self.gpu_auto = value == "on",
                 "tray_hide" => {
                     self.tray_hidden = value.split(',').filter_map(|v| Section::from_slug(v.trim())).collect();
@@ -163,9 +166,10 @@ impl Profile {
             out.push_str(&format!("nv_power_limit = {w}\n"));
         }
         out.push_str(&format!(
-            "apply_at_sign_in = {}\ndelete_downloads = {}\ngpu_auto = {}\n",
+            "apply_at_sign_in = {}\ndelete_downloads = {}\nreadings = {}\ngpu_auto = {}\n",
             on(self.apply_at_sign_in),
             on(self.delete_downloads),
+            on(!self.hide_readings),
             on(self.gpu_auto)
         ));
         if !self.tray_hidden.is_empty() {
@@ -295,6 +299,7 @@ mod tests {
             nv_power_limit: Some(90),
             apply_at_sign_in: true,
             delete_downloads: false,
+            hide_readings: true,
             gpu_auto: true,
             tray_hidden: vec![Section::DisplayMode, Section::Readings],
             ..Default::default()

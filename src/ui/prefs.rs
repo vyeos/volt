@@ -1,5 +1,5 @@
-//! Volt's own page of Settings: applying your settings at sign-in, and keeping
-//! downloaded drivers. What starts at sign-in and the tray are on the Tray
+//! Volt's own page of Settings: the readings along the bottom, applying your
+//! settings at sign-in, and keeping downloaded drivers. What starts at sign-in and the tray are on the Tray
 //! page ([`set_start`] is here, beside the other sign-in change). [`Profile`]
 //! is the view; [`change`] edits it and writes it in the background.
 
@@ -89,14 +89,22 @@ impl Render for Profile {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let apply = self.apply_at_sign_in;
         let delete = self.delete_downloads;
+        let readings = !self.hide_readings;
         let small = || div().text_size(fs(12.)).line_height(px(18.));
         div()
             .flex()
             .flex_col()
             .child(panel::row(
+                "Readings along the bottom",
+                Some("Temperatures, fans, power profile and battery".into()),
+                true,
+                toggle("pref-readings", readings, false)
+                    .on_click(cx.listener(move |p, _, _, cx| change(p, |p| p.hide_readings = readings, cx))),
+            ))
+            .child(panel::row(
                 "Apply my settings when I sign in",
                 Some("Profile, fan curves, limits and GPU tuning".into()),
-                true,
+                false,
                 toggle("pref-sign-in", apply, false).on_click(cx.listener(move |p, _, _, cx| {
                     p.last_error = None;
                     set_sign_in(!apply, cx);

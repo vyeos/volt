@@ -1,6 +1,6 @@
-//! The readings along the bottom: temperatures and fans, then the power
-//! profile and the battery, read every two seconds. Islands over the page, or
-//! one bar, as the theme has it.
+//! The readings along the bottom, read every two seconds. Islands over the page:
+//! temperatures and fans, then the power profile and the battery. One bar: the
+//! power profile first, and the battery at the far end. Settings can hide them.
 
 use gpui::{prelude::*, *};
 
@@ -56,13 +56,17 @@ impl Console {
             (false, true) => ("plug", "Battery, plugged in"),
             (false, false) => ("battery", "Battery"),
         };
-        let state = kit::group()
-            .when_some(self.laptop.perf_mode.or(r.perf_mode), |d, mode| {
-                d.child(item("dock-mode", mode.icon(), mode.name().to_string(), "Power profile".into()))
-                    .child(kit::divider())
-            })
-            .child(item("dock-battery", glyph, battery, about.into()));
+        let battery = item("dock-battery", glyph, battery, about.into());
+        let mode = self.laptop.perf_mode.or(r.perf_mode);
+        let mode = mode.map(|m| item("dock-mode", m.icon(), m.name().to_string(), "Power profile".into()));
 
-        kit::dock(vec![now.into_any_element(), state.into_any_element()], false)
+        let groups = if theme::islands() {
+            let state = kit::group().when_some(mode, |d, mode| d.child(mode).child(kit::divider())).child(battery);
+            vec![now.into_any_element(), state.into_any_element()]
+        } else {
+            let mode = mode.map(|mode| kit::group().child(mode).into_any_element());
+            mode.into_iter().chain([now.into_any_element(), kit::group().child(battery).into_any_element()]).collect()
+        };
+        kit::dock(groups, false)
     }
 }
