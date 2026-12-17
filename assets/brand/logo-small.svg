@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<!-- The Volt mark for 16-32 px: full-bleed tile, a larger bolt, a thicker line. -->
+<defs><linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="256"><stop offset="0" stop-color="#33503f"/><stop offset="0.55" stop-color="#121217"/><stop offset="1" stop-color="#17261d"/></linearGradient>
+<linearGradient id="a" gradientUnits="userSpaceOnUse" x1="-100" y1="-300" x2="0" y2="60"><stop offset="0" stop-color="#c6f8d5"/><stop offset="1" stop-color="#62c183"/></linearGradient><linearGradient id="b" gradientUnits="userSpaceOnUse" x1="60" y1="-100" x2="-60" y2="280"><stop offset="0" stop-color="#58b678"/><stop offset="1" stop-color="#2d7f4b"/></linearGradient>
+<clipPath id="c"><path d="M75.9 -285.0 Q84.0 -318.0 63.6 -290.8 L-161.6 8.8 Q-182.0 36.0 -148.0 36.0 L-60.0 36.0 Q-26.0 36.0 -34.1 69.0 L-75.9 239.0 Q-84.0 272.0 -63.6 244.8 L161.6 -54.8 Q182.0 -82.0 148.0 -82.0 L60.0 -82.0 Q26.0 -82.0 34.1 -115.0 Z"/></clipPath></defs>
+<rect width="256" height="256" rx="58" fill="url(#t)"/>
+<g transform="translate(128 116) scale(.3)"><path d="M75.9 -285.0 Q84.0 -318.0 63.6 -290.8 L-161.6 8.8 Q-182.0 36.0 -148.0 36.0 L-60.0 36.0 Q-26.0 36.0 -34.1 69.0 L-75.9 239.0 Q-84.0 272.0 -63.6 244.8 L161.6 -54.8 Q182.0 -82.0 148.0 -82.0 L60.0 -82.0 Q26.0 -82.0 34.1 -115.0 Z" fill="url(#b)"/><g clip-path="url(#c)"><path d="M174.9 -420 L-420 -420 L-420 420 L-195.2 420 Z" fill="url(#a)"/></g></g>
+<path d="M76 219H180" stroke="#fff" stroke-width="17" stroke-linecap="round"/>
+</svg>

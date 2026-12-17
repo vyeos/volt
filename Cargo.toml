@@ -1,0 +1,79 @@
+[package]
+name = "volt"
+version = "0.1.0"
+edition = "2024"
+description = "Volt: one small app for an NVIDIA GPU and an ASUS laptop"
+license = "MIT"
+repository = "https://github.com/vyeos/volt"
+
+[dependencies]
+anyhow = "1"
+flume = { version = "0.11", default-features = false, features = ["async"] }
+gpui = "0.2.2"
+# Checks downloaded updates against the release's SHA256SUMS (src/family/update.rs).
+sha2 = "0.10"
+# The text box in Settings (src/family/input.rs).
+unicode-segmentation = "1"
+# Unpacks NVIDIA's driver package (a 7-Zip archive behind a small .exe) for a
+# driver-only install (src/hw/driver.rs).
+sevenz-rust2 = { version = "0.27", default-features = false, features = ["util"] }
+
+# The window handle: matches the frame to the theme (src/family/look.rs), and
+# restores a maximized window (src/platform.rs).
+raw-window-handle = "0.6"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+    # The ASUS ACPI device (src/hw/asus.rs).
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_Security",
+    # nvml.dll and nvapi64.dll, loaded at run time (src/hw/nvml.rs, nvapi.rs).
+    "Win32_System_LibraryLoader",
+    # Running as administrator, and the elevated helper (src/hw/elevate.rs).
+    "Win32_System_Threading",
+    "Win32_System_Console",
+    "Win32_UI_Shell",
+    "Win32_UI_HiDpi",
+    "Win32_UI_WindowsAndMessaging",
+    # The panel's refresh rate (src/hw/display.rs).
+    "Win32_Graphics_Gdi",
+    # The tray panel's rounded corners (src/tray/panel.rs).
+    "Win32_Graphics_Dwm",
+    # Battery and charger (src/hw/power.rs).
+    "Win32_System_Power",
+    # Background services and processes (src/hw/background.rs).
+    "Win32_System_Services",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_ProcessStatus",
+    # NVIDIA's display mode switch, and the GPU driving the panel
+    # (src/hw/display_mode.rs, dll.rs).
+    "Win32_Devices_Display",
+    "Win32_System_Com",
+    "Win32_System_Memory",
+    # The installed driver (src/hw/driver.rs).
+    "Win32_System_Registry",
+    # Checking a driver's signature before it runs elevated (src/hw/trust.rs).
+    "Win32_Security_WinTrust",
+    "Win32_Security_Cryptography",
+    "Win32_Security_Cryptography_Catalog",
+    "Win32_Security_Cryptography_Sip",
+] }
+
+[build-dependencies]
+# Rasterise the logo SVGs into the app icon (see build.rs).
+embed-resource = "3"
+ico = "0.6"
+resvg = "0.45"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+# Dependencies at -O2 even in debug, as in every app in the family.
+[profile.dev.package."*"]
+opt-level = 2
