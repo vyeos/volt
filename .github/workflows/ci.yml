@@ -1,0 +1,25 @@
+# Builds and tests Volt on each push and pull request. Volt is Windows-only
+# (the ASUS firmware, NVML and NVAPI are all Windows interfaces), so there is
+# one runner. The runner has no NVIDIA GPU or ASUS laptop: the tests cover the
+# parsing, layouts and arguments, not the hardware.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build
+        run: cargo build --locked
+
+      - name: Test
+        run: cargo test --locked --bins

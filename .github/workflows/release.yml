@@ -1,0 +1,102 @@
+# Builds Volt's Windows installer and portable zip and publishes them as a
+# GitHub release. Runs when a version tag is pushed (git tag v0.1.0 && git
+# push origin v0.1.0), or by hand from the Actions tab, which builds and tests
+# everything and keeps the files as workflow artifacts without publishing.
+#
+# Release files (scripts/install.ps1, src/family/update.rs and the README link
+# to these names, so keep them in step):
+#
+#   volt-windows-x64-setup.exe  installer: Start menu, PATH, uninstall
+#   volt-windows-x64.zip        portable: unzip and run volt.exe
+#
+# Volt is Windows-only, so there are no Linux or macOS jobs.
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+env:
+  INNO_SETUP_VERSION: 6.7.4
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build
+        run: cargo build --release --locked
+
+      - name: Test
+        run: cargo test --release --locked --bins
+
+      - name: Portable zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory dist\volt | Out-Null
+          Copy-Item target\release\volt.exe dist\volt\
+          Compress-Archive -Path dist\volt\* -DestinationPath dist\volt-windows-x64.zip
+
+      - name: Installer
+        shell: pwsh
+        run: |
+          $inno = "innosetup-$env:INNO_SETUP_VERSION.exe"
+          $tag = "is-" + $env:INNO_SETUP_VERSION.Replace(".", "_")
+          Invoke-WebRequest "https://github.com/jrsoftware/issrc/releases/download/$tag/$inno" -OutFile $inno
+          Start-Process ".\$inno" -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/ALLUSERS" -Wait
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.*)"').Matches[0].Groups[1].Value
+          $icon = (Get-ChildItem target\release\build -Recurse -Filter volt.ico | Select-Object -First 1).FullName
+          & $iscc "/DAppVersion=$version" "/DSourceDir=$PWD\dist\volt" "/DIconFile=$icon" "/DOutputDir=$PWD\dist" installer\windows\volt.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
+
+      - name: Test install and uninstall
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          ./scripts/install.ps1 -Installer dist\volt-windows-x64-setup.exe
+          $dir = "$env:LOCALAPPDATA\Programs\Volt"
+          foreach ($f in "$dir\volt.exe", "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Volt.lnk") {
+            if (-not (Test-Path $f)) { throw "missing after install: $f" }
+          }
+          if (([Environment]::GetEnvironmentVariable("Path", "User") -split ";") -notcontains $dir) { throw "not on PATH" }
+          # The probe reads only; on a runner it finds no ASUS device or NVIDIA GPU.
+          # volt.exe is a GUI app: piping its output makes PowerShell wait for it.
+          & "$dir\volt.exe" --probe | Out-Host
+          if ($LASTEXITCODE -ne 0) { throw "volt --probe failed with code $LASTEXITCODE" }
+          ./scripts/install.ps1 -Uninstall
+          if (Test-Path "$dir\volt.exe") { throw "volt.exe still there after uninstall" }
+          if (([Environment]::GetEnvironmentVariable("Path", "User") -split ";") -contains $dir) { throw "still on PATH after uninstall" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            dist/volt-windows-x64-setup.exe
+            dist/volt-windows-x64.zip
+
+  release:
+    needs: [windows]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The app checks what it downloads against this (src/family/update.rs).
+          (cd dist && sha256sum -- * > SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" \
+            --title "Volt ${GITHUB_REF_NAME#v}" --generate-notes
