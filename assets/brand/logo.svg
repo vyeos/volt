@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="72 72 880 880" width="256" height="256">
-<!-- Volt: a green bolt folded across the middle, striking a white line.
+<!-- Volt: a green glass bolt striking a white line.
      Lit from above on the dark tile shared with Hull, Reel, Still and Leaf. -->
 <defs>
 <linearGradient id="t1" gradientUnits="userSpaceOnUse" x1="405" y1="75" x2="619" y2="949"><stop offset="0" stop-color="#1e2a24"/><stop offset=".55" stop-color="#0f0f14"/><stop offset="1" stop-color="#08080b"/></linearGradient>
@@ -8,24 +8,20 @@
 <linearGradient id="t4" gradientUnits="userSpaceOnUse" x1="250" y1="100" x2="460" y2="560"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <linearGradient id="t5" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="924"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset=".2" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
 <filter id="b4" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4"/></filter><filter id="b10" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="10"/></filter><filter id="b22" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="22"/></filter><filter id="b42" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="42"/></filter><clipPath id="tc"><rect x="100" y="100" width="824" height="824" rx="185.4"/></clipPath>
-<linearGradient id="up" gradientUnits="userSpaceOnUse" x1="-120" y1="-300" x2="20" y2="60"><stop offset="0" stop-color="#d9ffe4"/><stop offset=".5" stop-color="#86dba2"/><stop offset="1" stop-color="#4fae70"/></linearGradient>
-<linearGradient id="dn" gradientUnits="userSpaceOnUse" x1="60" y1="-100" x2="-60" y2="280"><stop offset="0" stop-color="#63bd82"/><stop offset=".5" stop-color="#2f8650"/><stop offset="1" stop-color="#12502b"/></linearGradient>
+<linearGradient id="body" gradientUnits="userSpaceOnUse" x1="-60" y1="-300" x2="70" y2="280"><stop offset="0" stop-color="#d2fbdf"/><stop offset=".22" stop-color="#a5ebbc"/><stop offset=".45" stop-color="#71cc90"/><stop offset=".65" stop-color="#47a268"/><stop offset=".85" stop-color="#257548"/><stop offset="1" stop-color="#155531"/></linearGradient>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="-110" y1="-260" x2="90" y2="230"><stop offset="0" stop-color="#f4fff7" stop-opacity=".95"/><stop offset=".5" stop-color="#d9ffe4" stop-opacity=".45"/><stop offset="1" stop-color="#9fe8b8" stop-opacity=".1"/></linearGradient>
 <linearGradient id="bar" gradientUnits="userSpaceOnUse" x1="0" y1="290" x2="0" y2="318"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#eeeef3"/><stop offset="1" stop-color="#b4b5c2"/></linearGradient>
-<clipPath id="bc"><path d="M76.8 -288.9 Q84.0 -318.0 66.0 -294.0 L-164.0 12.0 Q-182.0 36.0 -152.0 36.0 L-56.0 36.0 Q-26.0 36.0 -33.2 65.1 L-76.8 242.9 Q-84.0 272.0 -66.0 248.0 L164.0 -58.0 Q182.0 -82.0 152.0 -82.0 L56.0 -82.0 Q26.0 -82.0 33.2 -111.1 Z"/></clipPath><clipPath id="uc"><path d="M174.9 -420 L-420 -420 L-420 420 L-195.2 420 Z"/></clipPath></defs>
+<clipPath id="bc"><path d="M76.8 -288.9 Q84.0 -318.0 66.0 -294.0 L-164.0 12.0 Q-182.0 36.0 -152.0 36.0 L-39.5 36.0 Q-26.0 36.0 -29.2 49.1 L-76.8 242.9 Q-84.0 272.0 -66.0 248.0 L164.0 -58.0 Q182.0 -82.0 152.0 -82.0 L39.5 -82.0 Q26.0 -82.0 29.2 -95.1 Z"/></clipPath></defs>
 <rect x="100" y="100" width="824" height="824" rx="185.4" fill="url(#t1)"/><rect x="100" y="100" width="824" height="824" rx="185.4" fill="url(#t2)"/><rect x="100" y="100" width="824" height="824" rx="185.4" fill="url(#t3)"/>
 <g clip-path="url(#tc)">
-<g transform="translate(0 44)" opacity=".5"><path d="M76.8 -288.9 Q84.0 -318.0 66.0 -294.0 L-164.0 12.0 Q-182.0 36.0 -152.0 36.0 L-56.0 36.0 Q-26.0 36.0 -33.2 65.1 L-76.8 242.9 Q-84.0 272.0 -66.0 248.0 L164.0 -58.0 Q182.0 -82.0 152.0 -82.0 L56.0 -82.0 Q26.0 -82.0 33.2 -111.1 Z" transform="translate(512 486) scale(1.0)" fill="#6cc38a" filter="url(#b42)"/></g>
-<g transform="translate(0 22)" opacity=".55"><path d="M76.8 -288.9 Q84.0 -318.0 66.0 -294.0 L-164.0 12.0 Q-182.0 36.0 -152.0 36.0 L-56.0 36.0 Q-26.0 36.0 -33.2 65.1 L-76.8 242.9 Q-84.0 272.0 -66.0 248.0 L164.0 -58.0 Q182.0 -82.0 152.0 -82.0 L56.0 -82.0 Q26.0 -82.0 33.2 -111.1 Z" transform="translate(512 486) scale(1.0)" fill="#000" filter="url(#b22)"/></g>
+<g transform="translate(0 44)" opacity=".5"><path d="M76.8 -288.9 Q84.0 -318.0 66.0 -294.0 L-164.0 12.0 Q-182.0 36.0 -152.0 36.0 L-39.5 36.0 Q-26.0 36.0 -29.2 49.1 L-76.8 242.9 Q-84.0 272.0 -66.0 248.0 L164.0 -58.0 Q182.0 -82.0 152.0 -82.0 L39.5 -82.0 Q26.0 -82.0 29.2 -95.1 Z" transform="translate(512 486) scale(1.0)" fill="#6cc38a" filter="url(#b42)"/></g>
+<g transform="translate(0 22)" opacity=".55"><path d="M76.8 -288.9 Q84.0 -318.0 66.0 -294.0 L-164.0 12.0 Q-182.0 36.0 -152.0 36.0 L-39.5 36.0 Q-26.0 36.0 -29.2 49.1 L-76.8 242.9 Q-84.0 272.0 -66.0 248.0 L164.0 -58.0 Q182.0 -82.0 152.0 -82.0 L39.5 -82.0 Q26.0 -82.0 29.2 -95.1 Z" transform="translate(512 486) scale(1.0)" fill="#000" filter="url(#b22)"/></g>
 <g transform="translate(512 486) scale(1.0)">
 <rect x="-170" y="290" width="340" height="28" rx="14" transform="translate(0 10)" fill="#000" opacity=".5" filter="url(#b10)"/>
 <rect x="-170" y="290" width="340" height="28" rx="14" fill="url(#bar)"/>
-<ellipse cx="-84" cy="296" rx="90" ry="16" fill="#6cc38a" opacity=".55" filter="url(#b10)"/>
-<path d="M76.8 -288.9 Q84.0 -318.0 66.0 -294.0 L-164.0 12.0 Q-182.0 36.0 -152.0 36.0 L-56.0 36.0 Q-26.0 36.0 -33.2 65.1 L-76.8 242.9 Q-84.0 272.0 -66.0 248.0 L164.0 -58.0 Q182.0 -82.0 152.0 -82.0 L56.0 -82.0 Q26.0 -82.0 33.2 -111.1 Z" fill="url(#dn)"/>
+<ellipse cx="-84" cy="296" rx="90" ry="16" fill="#6cc38a" opacity=".3" filter="url(#b10)"/>
+<path d="M76.8 -288.9 Q84.0 -318.0 66.0 -294.0 L-164.0 12.0 Q-182.0 36.0 -152.0 36.0 L-39.5 36.0 Q-26.0 36.0 -29.2 49.1 L-76.8 242.9 Q-84.0 272.0 -66.0 248.0 L164.0 -58.0 Q182.0 -82.0 152.0 -82.0 L39.5 -82.0 Q26.0 -82.0 29.2 -95.1 Z" fill="url(#body)"/>
 <g clip-path="url(#bc)" fill="none">
-<g transform="translate(16 10)"><path d="M174.9 -420 L-420 -420 L-420 420 L-195.2 420 Z" fill="#04210f" opacity=".6" filter="url(#b22)"/></g>
-<path d="M174.9 -420 L-420 -420 L-420 420 L-195.2 420 Z" fill="url(#up)"/>
-<path d="M76.8 -288.9 Q84.0 -318.0 66.0 -294.0 L-164.0 12.0 Q-182.0 36.0 -152.0 36.0 L-56.0 36.0 Q-26.0 36.0 -33.2 65.1 L-76.8 242.9 Q-84.0 272.0 -66.0 248.0 L164.0 -58.0 Q182.0 -82.0 152.0 -82.0 L56.0 -82.0 Q26.0 -82.0 33.2 -111.1 Z" stroke="#063518" stroke-opacity=".5" stroke-width="22" filter="url(#b10)"/>
-<path d="M26 -82 L-26 36" stroke="#eafff0" stroke-opacity=".7" stroke-width="4"/>
-<g clip-path="url(#uc)"><path d="M76.8 -288.9 Q84.0 -318.0 66.0 -294.0 L-164.0 12.0 Q-182.0 36.0 -152.0 36.0 L-56.0 36.0 Q-26.0 36.0 -33.2 65.1 L-76.8 242.9 Q-84.0 272.0 -66.0 248.0 L164.0 -58.0 Q182.0 -82.0 152.0 -82.0 L56.0 -82.0 Q26.0 -82.0 33.2 -111.1 Z" stroke="#f0fff4" stroke-opacity=".85" stroke-width="7"/></g>
-<path d="M26 -82 H200" stroke="#d9ffe4" stroke-opacity=".5" stroke-width="6"/></g></g></g>
+<path d="M76.8 -288.9 Q84.0 -318.0 66.0 -294.0 L-164.0 12.0 Q-182.0 36.0 -152.0 36.0 L-39.5 36.0 Q-26.0 36.0 -29.2 49.1 L-76.8 242.9 Q-84.0 272.0 -66.0 248.0 L164.0 -58.0 Q182.0 -82.0 152.0 -82.0 L39.5 -82.0 Q26.0 -82.0 29.2 -95.1 Z" stroke="#063518" stroke-opacity=".4" stroke-width="24" filter="url(#b10)"/>
+<path d="M76.8 -288.9 Q84.0 -318.0 66.0 -294.0 L-164.0 12.0 Q-182.0 36.0 -152.0 36.0 L-39.5 36.0 Q-26.0 36.0 -29.2 49.1 L-76.8 242.9 Q-84.0 272.0 -66.0 248.0 L164.0 -58.0 Q182.0 -82.0 152.0 -82.0 L39.5 -82.0 Q26.0 -82.0 29.2 -95.1 Z" stroke="url(#rim)" stroke-width="7"/></g></g></g>
 <rect x="100" y="100" width="824" height="824" rx="185.4" fill="url(#t4)"/><rect x="101.5" y="101.5" width="821" height="821" rx="184" fill="none" stroke="url(#t5)" stroke-width="3"/></svg>
